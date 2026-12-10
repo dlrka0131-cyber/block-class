@@ -2,21 +2,77 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>블록 코딩 교실</title>
+<title>도토리 코딩</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dongle:wght@700&display=swap">
-<link rel="stylesheet" href="css/home.css?v=33">
+<link rel="stylesheet" href="css/home.css?v=45">
 </head>
-<body>
+<body class="home">
+<svg class="room" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <radialGradient id="bg" cx=".55" cy=".35" r=".8"><stop offset="0" stop-color="#fbf4e8"/><stop offset=".65" stop-color="#f3e6d2"/><stop offset="1" stop-color="#e8d5b9"/></radialGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3d6" stop-opacity=".95"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="nut" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0a468"/><stop offset="1" stop-color="#b8743f"/></linearGradient>
+    <linearGradient id="gr1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6cfa9"/><stop offset="1" stop-color="#dcc095"/></linearGradient>
+    <linearGradient id="gr2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9bb8c"/><stop offset="1" stop-color="#cfae7c"/></linearGradient>
+    <filter id="blur18"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="blur10"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .33  0 0 0 0 .2  0 0 0 .09 0"/></filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#7a5a3a" flood-opacity=".18"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <ellipse cx="1300" cy="40" rx="560" ry="360" fill="url(#sun)"/>
+  <g fill="#b8915f" opacity=".13" filter="url(#blur18)"><ellipse cx="724" cy="128" rx="85" ry="26" transform="rotate(1)"/><ellipse cx="940" cy="15" rx="61" ry="30" transform="rotate(23)"/><ellipse cx="151" cy="51" rx="35" ry="35" transform="rotate(15)"/><ellipse cx="67" cy="255" rx="88" ry="31" transform="rotate(9)"/><ellipse cx="252" cy="-35" rx="62" ry="16" transform="rotate(-25)"/><ellipse cx="387" cy="-31" rx="58" ry="25" transform="rotate(27)"/><ellipse cx="831" cy="152" rx="60" ry="31" transform="rotate(-3)"/><ellipse cx="445" cy="259" rx="90" ry="36" transform="rotate(17)"/><ellipse cx="504" cy="29" rx="47" ry="16" transform="rotate(21)"/><ellipse cx="641" cy="214" rx="53" ry="39" transform="rotate(28)"/><ellipse cx="1" cy="23" rx="85" ry="26" transform="rotate(38)"/><ellipse cx="636" cy="-18" rx="68" ry="34" transform="rotate(-18)"/><ellipse cx="139" cy="60" rx="88" ry="34" transform="rotate(-31)"/><ellipse cx="394" cy="-10" rx="34" ry="35" transform="rotate(-26)"/><ellipse cx="895" cy="94" rx="41" ry="33" transform="rotate(-30)"/><ellipse cx="1030" cy="-5" rx="55" ry="20" transform="rotate(-18)"/><ellipse cx="1553" cy="201" rx="48" ry="37" transform="rotate(-23)"/><ellipse cx="631" cy="216" rx="69" ry="17" transform="rotate(39)"/><ellipse cx="341" cy="37" rx="76" ry="23" transform="rotate(-16)"/><ellipse cx="117" cy="-13" rx="65" ry="20" transform="rotate(8)"/><ellipse cx="595" cy="96" rx="88" ry="27" transform="rotate(6)"/><ellipse cx="1386" cy="15" rx="39" ry="38" transform="rotate(25)"/><ellipse cx="399" cy="17" rx="74" ry="38" transform="rotate(-24)"/><ellipse cx="1520" cy="225" rx="66" ry="25" transform="rotate(-32)"/><ellipse cx="62" cy="249" rx="44" ry="32" transform="rotate(-19)"/><ellipse cx="1318" cy="139" rx="48" ry="19" transform="rotate(18)"/></g>
+  <g fill="#fff8e6" opacity=".35" filter="url(#blur10)"><circle cx="283" cy="206" r="35"/><circle cx="1223" cy="453" r="26"/><circle cx="1301" cy="191" r="18"/><circle cx="523" cy="345" r="20"/><circle cx="412" cy="296" r="35"/><circle cx="358" cy="292" r="45"/><circle cx="1377" cy="480" r="39"/><circle cx="901" cy="150" r="19"/><circle cx="221" cy="643" r="39"/><circle cx="1355" cy="74" r="37"/><circle cx="779" cy="528" r="28"/><circle cx="1399" cy="108" r="34"/><circle cx="1084" cy="636" r="40"/><circle cx="1044" cy="568" r="45"/></g>
+  <rect width="1600" height="900" filter="url(#grain)"/>
+  <path d="M0 818C220 790 430 800 660 812S1100 834 1320 808 1530 792 1600 798V900H0z" fill="url(#gr1)"/>
+  <path d="M0 852C280 834 560 842 820 852S1360 858 1600 840V900H0z" fill="url(#gr2)"/>
+  <g filter="url(#soft)"><g transform="translate(70 120) rotate(-30) scale(1.6)">
+<path d="M0 0C6-22 26-40 52-44C50-18 32 2 0 0z" fill="#c9a467"/><path d="M0 0C14-12 30-26 48-40M16-12l2-12M28-22l3-11M16-12l10 2M28-22l10 1" stroke="#fff" stroke-opacity=".38" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+</g><g transform="translate(150 60) rotate(20) scale(1.1)">
+<path d="M0 0C6-22 26-40 52-44C50-18 32 2 0 0z" fill="#a9a86a"/><path d="M0 0C14-12 30-26 48-40M16-12l2-12M28-22l3-11M16-12l10 2M28-22l10 1" stroke="#fff" stroke-opacity=".38" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+</g><g transform="translate(30 260) rotate(70) scale(1.0)">
+<path d="M0 0C6-22 26-40 52-44C50-18 32 2 0 0z" fill="#d4a370"/><path d="M0 0C14-12 30-26 48-40M16-12l2-12M28-22l3-11M16-12l10 2M28-22l10 1" stroke="#fff" stroke-opacity=".38" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+</g><g transform="translate(1530 110) rotate(200) scale(1.5)">
+<path d="M0 0C6-22 26-40 52-44C50-18 32 2 0 0z" fill="#c9a467"/><path d="M0 0C14-12 30-26 48-40M16-12l2-12M28-22l3-11M16-12l10 2M28-22l10 1" stroke="#fff" stroke-opacity=".38" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+</g><g transform="translate(1450 40) rotate(160) scale(1.0)">
+<path d="M0 0C6-22 26-40 52-44C50-18 32 2 0 0z" fill="#a9a86a"/><path d="M0 0C14-12 30-26 48-40M16-12l2-12M28-22l3-11M16-12l10 2M28-22l10 1" stroke="#fff" stroke-opacity=".38" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+</g><g transform="translate(1575 270) rotate(240) scale(1.1)">
+<path d="M0 0C6-22 26-40 52-44C50-18 32 2 0 0z" fill="#d4a370"/><path d="M0 0C14-12 30-26 48-40M16-12l2-12M28-22l3-11M16-12l10 2M28-22l10 1" stroke="#fff" stroke-opacity=".38" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+</g><g transform="translate(120 800) rotate(-14) scale(1.1)">
+<path d="M0-30v-8" stroke="#6e4a32" stroke-width="4" stroke-linecap="round"/>
+<path d="M-22-14c-1 22 9 40 22 44 13-4 23-22 22-44z" fill="url(#nut)"/>
+<path d="M-12-6c0 14 5 24 11 28" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M-26-16c0-12 12-18 26-18s26 6 26 18c0 4-3 6-6 6h-40c-3 0-6-2-6-6z" fill="#8a5a3c"/>
+<path d="M-18-24l6 8M-8-28l5 10M3-29l3 11M14-25l1 9M-22-15l4 4" stroke="#6e4a32" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+</g><g transform="translate(185 826) rotate(18) scale(0.8)">
+<path d="M0-30v-8" stroke="#6e4a32" stroke-width="4" stroke-linecap="round"/>
+<path d="M-22-14c-1 22 9 40 22 44 13-4 23-22 22-44z" fill="url(#nut)"/>
+<path d="M-12-6c0 14 5 24 11 28" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M-26-16c0-12 12-18 26-18s26 6 26 18c0 4-3 6-6 6h-40c-3 0-6-2-6-6z" fill="#8a5a3c"/>
+<path d="M-18-24l6 8M-8-28l5 10M3-29l3 11M14-25l1 9M-22-15l4 4" stroke="#6e4a32" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+</g><g transform="translate(250 850) rotate(-10) scale(1.1)">
+<path d="M0 0C6-22 26-40 52-44C50-18 32 2 0 0z" fill="#c9a467"/><path d="M0 0C14-12 30-26 48-40M16-12l2-12M28-22l3-11M16-12l10 2M28-22l10 1" stroke="#fff" stroke-opacity=".38" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+</g><g transform="translate(1480 806) rotate(12) scale(1.15)">
+<path d="M0-30v-8" stroke="#6e4a32" stroke-width="4" stroke-linecap="round"/>
+<path d="M-22-14c-1 22 9 40 22 44 13-4 23-22 22-44z" fill="url(#nut)"/>
+<path d="M-12-6c0 14 5 24 11 28" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M-26-16c0-12 12-18 26-18s26 6 26 18c0 4-3 6-6 6h-40c-3 0-6-2-6-6z" fill="#8a5a3c"/>
+<path d="M-18-24l6 8M-8-28l5 10M3-29l3 11M14-25l1 9M-22-15l4 4" stroke="#6e4a32" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+</g><g transform="translate(1410 832) rotate(-20) scale(0.75)">
+<path d="M0-30v-8" stroke="#6e4a32" stroke-width="4" stroke-linecap="round"/>
+<path d="M-22-14c-1 22 9 40 22 44 13-4 23-22 22-44z" fill="url(#nut)"/>
+<path d="M-12-6c0 14 5 24 11 28" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M-26-16c0-12 12-18 26-18s26 6 26 18c0 4-3 6-6 6h-40c-3 0-6-2-6-6z" fill="#8a5a3c"/>
+<path d="M-18-24l6 8M-8-28l5 10M3-29l3 11M14-25l1 9M-22-15l4 4" stroke="#6e4a32" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+</g><g transform="translate(1340 856) rotate(190) scale(1.0)">
+<path d="M0 0C6-22 26-40 52-44C50-18 32 2 0 0z" fill="#a9a86a"/><path d="M0 0C14-12 30-26 48-40M16-12l2-12M28-22l3-11M16-12l10 2M28-22l10 1" stroke="#fff" stroke-opacity=".38" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+</g></g>
+</svg>
+
 <header class="hero">
-  <svg class="hero-bg" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <g fill="#fff" opacity=".9"><g transform="translate(150 70)"><ellipse cx="0" cy="14" rx="54" ry="20"/><circle cx="-22" cy="2" r="22"/><circle cx="12" cy="-8" r="28"/><circle cx="40" cy="8" r="18"/></g>
-    <g transform="translate(1250 110) scale(.8)"><ellipse cx="0" cy="14" rx="54" ry="20"/><circle cx="-22" cy="2" r="22"/><circle cx="12" cy="-8" r="28"/><circle cx="40" cy="8" r="18"/></g>
-    <g transform="translate(1010 50) scale(.5)"><ellipse cx="0" cy="14" rx="54" ry="20"/><circle cx="-22" cy="2" r="22"/><circle cx="12" cy="-8" r="28"/><circle cx="40" cy="8" r="18"/></g></g>
-  </svg>
   <div class="hero-in">
-    <h1>블록 코딩 교실</h1>
-    <p>블록을 차곡차곡 쌓아서 나만의 게임을 만들어요</p>
+    <h1 class="logo" aria-label="도토리 코딩"><span class="ch" data-t="도" style="--i:0">도</span><span class="ch" data-t="토" style="--i:1">토</span><span class="ch" data-t="리" style="--i:2">리</span><span class="gap"></span><span class="ch" data-t="코" style="--i:4">코</span><span class="ch" data-t="딩" style="--i:5">딩</span><svg class="spk s1" viewBox="-6 -6 12 12"><path d="M0-6Q1-1 6 0Q1 1 0 6Q-1 1-6 0Q-1-1 0-6Z"/></svg><svg class="spk s2" viewBox="-6 -6 12 12"><path d="M0-6Q1-1 6 0Q1 1 0 6Q-1 1-6 0Q-1-1 0-6Z"/></svg></h1>
   </div>
 </header>
 <div class="mid">
@@ -26,9 +82,8 @@
 </section>
 </div>
 <footer class="site-foot">
-  <svg class="foot-hill" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C180 10 360 8 540 26S900 60 1080 34 1340 6 1440 20V90H0z" fill="#8fd46a"/><path d="M0 62C240 40 480 44 720 56S1200 70 1440 50V90H0z" fill="#6cc04a"/></svg>
   <div class="foot-in">
-    <span class="foot-brand">블록 코딩 교실</span><span class="foot-sub">제작 : 김정이 선생님<span id="tLink" hidden> · <a href="teacher.html">선생님</a></span></span>
+    <span class="foot-brand">도토리 코딩</span><span class="foot-sub">제작 : 김정이 선생님<span id="tLink" hidden> · <a href="teacher.html">선생님</a></span></span>
   </div>
 </footer>
 

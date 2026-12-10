@@ -115,3 +115,141 @@ html, body { background: linear-gradient(#86cfff 0%, #bfe6ff 45%, #e3f5ff 85%) f
 .info small { font-size: clamp(12px, 1.55vh, 14px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .go { width: 32px; height: 32px; }
 .tag { font-size: 16px; padding: 3px 10px 4px; }
+
+/* ===== 첫 화면 배경 (12-11 새 디자인, 카드 모양은 그대로) ===== */
+html:has(body.home), body.home {
+  background:
+    radial-gradient(900px 480px at 8% 0%, rgba(255, 210, 160, .55), transparent 62%),
+    radial-gradient(900px 520px at 92% 4%, rgba(170, 160, 255, .38), transparent 60%),
+    radial-gradient(1200px 700px at 50% 115%, rgba(140, 215, 190, .45), transparent 62%),
+    linear-gradient(#eef3ff 0%, #f6f3fb 45%, #f4f7f1 100%);
+}
+body.home::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image: radial-gradient(rgba(43, 58, 103, .09) 1.1px, transparent 1.3px);
+  background-size: 24px 24px;
+  -webkit-mask-image: linear-gradient(#000, rgba(0,0,0,.35) 70%, transparent);
+          mask-image: linear-gradient(#000, rgba(0,0,0,.35) 70%, transparent);
+}
+body.home .hero { padding: 3.4vh 20px 12vh; }
+body.home .hero h1 { display: inline-flex; align-items: center; gap: clamp(12px, 1.6vh, 18px); color: #26314d; text-shadow: none; letter-spacing: -1.5px; font-size: clamp(38px, 6vh, 60px); }
+body.home .hero .mark { width: 1.18em; height: auto; flex: none; filter: drop-shadow(0 6px 10px rgba(38, 49, 77, .14)); }
+body.home .hero p { background: none; padding: 0; margin-top: 1.1vh; font-weight: 600; color: #6f7790; font-size: clamp(15px, 2vh, 19px); }
+body.home .board {
+  background: rgba(255, 255, 255, .62);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, .9);
+  box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 0 0 1px rgba(38, 49, 77, .05), 0 30px 60px -30px rgba(38, 49, 77, .28);
+  border-radius: 34px;
+}
+body.home .board-head h2 { color: #26314d; }
+body.home .pin { width: 10px; height: 10px; background: #26314d; box-shadow: none; opacity: .75; }
+body.home .site-foot { background: none; color: #7a8299; margin-top: auto; }
+body.home .foot-in { padding: 1.4vh 20px 1.8vh; }
+body.home .foot-brand { color: #26314d; opacity: .8; }
+body.home .foot-sub a { color: inherit; }
+body.home .hero h1 + p { display: block; width: fit-content; margin-left: auto; margin-right: auto; }
+body.home .hero { padding: 4.5vh 20px 0; }
+body.home .mid { justify-content: center; padding: 3vh 0 1vh; }
+body.home .board { margin: 0 auto; padding: 2.6vh 28px 3vh; }
+body.home .board-head { margin-bottom: 2vh; }
+body.home .card .art { height: clamp(80px, 19vh, 200px); }
+
+/* ===== 포근한 방 배경 (12-11) ===== */
+html:has(body.home), body.home { background: #f8eee2; }
+body.home::before { display: none; }
+body.home .room { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+body.home .hero, body.home .mid, body.home .site-foot { position: relative; z-index: 1; }
+body.home .hero h1 { color: #4b3a33; }
+body.home .hero p { color: #9a8476; }
+body.home .board {
+  width: min(1300px, calc(100% - 120px));
+  background: rgba(255, 252, 247, .68);
+  border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 0 0 1px rgba(120, 90, 60, .06), 0 30px 60px -32px rgba(110, 80, 50, .35);
+}
+body.home .board-head h2 { color: #4b3a33; }
+body.home .pin { background: #e8a98d; opacity: 1; }
+body.home .site-foot { color: #9a7a5c; }
+body.home .foot-brand { color: #6e5240; opacity: 1; }
+
+/* 제목 글꼴: 학교안심 어항꾸미기 (눈누, OFL) */
+@font-face { font-family: 'Eohang'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2508-2@1.0/HakgyoansimEohangkkumigiB.woff2') format('woff2'); font-display: swap; }
+body.home .hero h1 { font-family: 'Eohang', 'ONEPOP', sans-serif; font-size: clamp(40px, 6.4vh, 64px); letter-spacing: 0; }
+body.home .board-head h2 { font-family: 'Eohang', 'ONEPOP', sans-serif; }
+body.home .foot-brand { font-family: 'Eohang', 'ONEPOP', sans-serif; font-size: 20px; }
+
+/* ===== 세이지빛 정원 배경 (12-11) ===== */
+html:has(body.home), body.home { background: #cfd5b3; }
+body.home .hero h1 { color: #4a4634; }
+body.home .hero p { color: #6f6d52; }
+body.home .board {
+  background: rgba(252, 250, 240, .8);
+  border: 1px solid rgba(255, 255, 250, .9);
+  box-shadow: 0 0 0 1px rgba(70, 80, 40, .06), 0 30px 60px -30px rgba(60, 70, 35, .4);
+}
+body.home .board-head h2 { color: #4a4634; }
+body.home .pin { background: #9fb07e; }
+body.home .site-foot { color: #f7f6e8; }
+body.home .foot-brand { color: #fffdf2; }
+body.home .foot-sub, body.home .foot-brand { text-shadow: 0 1px 2px rgba(60, 70, 35, .35); }
+
+/* ===== 베이지 도토리 숲 + 도토리 코딩 로고 (12-11) ===== */
+@font-face { font-family: 'CookieRunBlack'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/CookieRunOTF-Black00.woff') format('woff'); font-display: swap; }
+@font-face { font-family: 'Chab'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.0/LOTTERIACHAB.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'TaomBold'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.0/BinggraeTaom-Bold.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Malang'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302_01@1.0/GeekbleMalang2WOFF2.woff2') format('woff2'); font-display: swap; }
+body.home { --tf: 'CookieRunBlack'; }
+html:has(body.home), body.home { background: #f3e6d2; }
+
+body.home .hero { padding: 3.4vh 20px 0; }
+body.home .logo { display: inline-flex; align-items: flex-end; position: relative; font-family: var(--tf), 'Eohang', sans-serif; font-size: clamp(50px, 8.6vh, 88px); line-height: 1; letter-spacing: 0; text-shadow: none; margin: 0; }
+body.home .logo .gap { width: .28em; }
+body.home .logo .ch {
+  position: relative; display: inline-block; padding: 0 .015em;
+  --top: color-mix(in srgb, var(--c) 55%, #fff6e2);
+  background: linear-gradient(180deg, var(--top) 0%, var(--c) 58%, color-mix(in srgb, var(--c) 82%, #5a3a24) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 .035em 0 var(--d)) drop-shadow(0 .03em 0 color-mix(in srgb, var(--d) 80%, #3d2716)) drop-shadow(0 .14em .14em rgba(110, 75, 40, .22));
+  transform: translateY(var(--y, 0)) rotate(var(--r, 0deg));
+  animation: bob 4.8s ease-in-out infinite; animation-delay: calc(var(--i) * -.55s);
+}
+/* 위쪽 광택 */
+body.home .logo .ch::after {
+  content: attr(data-t); position: absolute; inset: 0; padding: inherit;
+  background: linear-gradient(180deg, rgba(255,255,255,.75) 0%, rgba(255,255,255,0) 38%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+body.home .logo .ch:nth-child(1) { --c: #c98243; --d: #8e5326; --r: -4deg; }
+body.home .logo .ch:nth-child(2) { --c: #e0a050; --d: #a36a26; --r: 3deg; --y: -.04em; }
+body.home .logo .ch:nth-child(3) { --c: #93a44f; --d: #5f7128; --r: -2deg; }
+body.home .logo .ch:nth-child(5) { --c: #b8703c; --d: #7c4520; --r: 4deg; --y: -.03em; }
+body.home .logo .ch:nth-child(6) { --c: #d9934a; --d: #9a5d24; --r: -3deg; }
+@keyframes bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -.035em; } }
+body.home .logo .spk { position: absolute; width: .26em; fill: #f2c46a; filter: drop-shadow(0 0 .08em rgba(255, 220, 140, .9)); }
+body.home .logo .spk.s1 { left: -.34em; top: .02em; }
+body.home .logo .spk.s2 { right: -.3em; bottom: .62em; width: .18em; fill: #fff3cf; }
+
+body.home .mid { padding-top: 2.6vh; }
+body.home .board {
+  background: rgba(255, 251, 243, .74);
+  border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 0 0 1px rgba(120, 85, 45, .07), 0 1px 0 rgba(255,255,255,.9) inset, 0 34px 60px -32px rgba(110, 75, 40, .42);
+}
+body.home .board-head h2 { font-family: var(--tf), 'Eohang', sans-serif; color: #5a3e2b; }
+body.home .pin { width: 12px; height: 12px; background: #c98243; box-shadow: 0 0 0 5px rgba(201, 130, 67, .18); }
+body.home .site-foot { color: #8a6a4a; text-shadow: none; }
+body.home .foot-brand { font-family: var(--tf), 'Eohang', sans-serif; color: #6e4a32; text-shadow: none; }
+body.home .foot-sub { text-shadow: none; }
+body.home .logo { font-size: clamp(60px, 10.4vh, 104px); }
+body.home .logo .ch { padding: .06em .005em .14em; margin: -.06em -.035em -.14em; }
+body.home .logo .gap { width: .2em; }
+body.home .logo .ch { --top: color-mix(in srgb, var(--c) 72%, #fff6e2); }
+body.home .mid { padding-top: 2vh; }
+body.home .hero { overflow: visible; padding-bottom: .6vh; }
+body.home .logo { font-size: clamp(66px, 12vh, 120px); }
+body.home .logo .ch { margin: -.06em -.07em -.14em; }
+body.home .logo .gap { width: .3em; }
+body.home .hero h1.logo { font-size: clamp(64px, 11vh, 112px); letter-spacing: 0; }
+body.home .logo .gap { width: .12em; }
+body.home .hero h1.logo { font-family: var(--tf), 'Eohang', sans-serif; }
