@@ -24,7 +24,9 @@
     const S = [
       card({ bg: 'bg_wonder', sprites: [['robot', 34, 62, 11], ['gapple', 66, 64, 8], ['carrot', 82, 40, 5, 12]], badge: '오늘 할 일', title: '이상한 나라에 왔어요!',
         text: '로봇이 <b>무엇에 닿느냐</b>에 따라 신기한 일이 일어나요.', ok: '시작!' }),
-      add('bg_wonder', 0), lock('bg_wonder', 0), add('robot', 0)
+      add('bg_wonder', 0), lock('bg_wonder', 0), add('robot', 0),
+      card({ bg: 'bg_wonder', sprites: [['robot', 50, 60, 12]], badge: '먼저 할 일', title: '화살표로 로봇을 움직여요',
+        text: '방향키 <b>← → ↑ ↓</b>를 누르면 로봇이 걸어가게 만들어요.', ok: '알겠어요!' })
     ];
     for (const [k, mv, v, why] of DIRS) {
       const has = () => !!g.P(r(), 'when_key?KEY=' + k);
