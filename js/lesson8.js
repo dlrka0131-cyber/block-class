@@ -13,6 +13,7 @@
     const keyLog = k => app.runtime.log.some(e => e.type === 'key' && e.key === k);
     const S = [card({ bg: 'bg_deep', sprites: [['alien2', 62, 30, 11, 8], ['jet', 40, 66, 11]], badge: '오늘 할 일', title: '우주전쟁을 만들어요!', text: '우주선을 움직이고 <b>미사일</b>을 쏘면서 외계인을 피해요.', ok: '시작!' }),
       add('bg_deep', 0), lock('bg_deep', 0), add('jet', 0),
+      card({ bg: 'bg_deep', sprites: [['jet', 50, 60, 11]], badge: '먼저 할 일', title: '방향키로 우주선을 움직여요', text: '방향키를 누르고 있으면 우주선이 그쪽으로 <b>날아가게</b> 만들어요.' }),
       blk(j, ['when_run'], { why: '방향키로 우주선을 움직여요.' }),
       blk(j, ['when_run', 'repeat_forever'])];
     DIRS.forEach(([k, mv, v], i) => {
@@ -40,6 +41,7 @@
       blk(j, [...SH, '/DO', 'create_clone'], { why: '우주선 복제본이 미사일이 돼요.' }),
       blk(j, [...SH, '/DO', 'create_clone', 'wait_secs']),
       num(j, [...SH, '/DO', 'create_clone', 'wait_secs'], 'SEC', 0.3),
+      card({ bg: 'bg_deep', sprites: [['jet', 50, 72, 10], ['jet', 50, 40, 4], ['jet', 50, 20, 4]], badge: '다음에 할 일', title: '복제본이 미사일이 돼요', text: '우주선 <b>복제본</b>을 작게 만들어서 위로 쏘아 올려요.' }),
       blk(j, ['when_clone_start'], { why: '복제본은 작은 미사일이 돼요.' }),
       blk(j, ['when_clone_start', 'set_size']),
       num(j, ['when_clone_start', 'set_size'], 'N', 16),
@@ -59,6 +61,7 @@
       blk(a, [...AL, '=Y', 'random'], { where: '<b>y</b> 빈칸에 넣어요.' }),
       range(a, [...AL, '=Y', 'random'], 0, 100),
       blk(a, [...AL, 'create_clone'], { why: '날아다니면서 작은 외계인을 떨어뜨려요.' }),
+      card({ bg: 'bg_deep', sprites: [['alien2', 50, 26, 11], ['alien2', 40, 60, 5], ['alien2', 62, 74, 5]], badge: '다음에 할 일', title: '작은 외계인이 떨어져요', text: '외계인 <b>복제본</b>이 작아져서 아래로 떨어지게 해요.' }),
       blk(a, ['when_clone_start']),
       blk(a, ['when_clone_start', 'set_size']),
       num(a, ['when_clone_start', 'set_size'], 'N', 24),

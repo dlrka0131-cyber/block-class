@@ -9,7 +9,8 @@
     const gh = () => obj('ghost', 0);
     const IF = ['when_run', 'repeat_forever', '/DO', 'if_then'], IF2 = [...IF.slice(0, -1), 'if_then', 'if_then'];
     const S = [card({ bg: 'maze', bgc: '#eaf6ff', sprites: [['ghost', 12, 70, 8], ['flag', 88, 66, 7]], badge: '오늘 할 일', title: '미로탈출을 만들어요!', text: '방향키로 유령을 움직여서 벽에 닿지 않고 <b>깃발</b>까지 가요.', ok: '시작!' }),
-      add('maze', 0, '미로를 넣어요.'), lock('maze', 0), add('ghost', 0), add('flag', 0)];
+      add('maze', 0, '미로를 넣어요.'), lock('maze', 0), add('ghost', 0), add('flag', 0),
+      card({ bg: 'maze', bgc: '#eaf6ff', sprites: [['ghost', 30, 60, 9], ['flag', 88, 66, 7]], badge: '먼저 할 일', title: '방향키로 유령을 움직여요', text: '방향키 <b>← → ↑ ↓</b>를 누르면 유령이 그쪽으로 가게 만들어요.' })];
     for (const [k, mv, v, why] of DIRS) {
       const has = () => !!g.P(gh(), 'when_key?KEY=' + k);
       // 새로 꺼낸 키 블록 (처음엔 '스페이스'로 되어 있다)

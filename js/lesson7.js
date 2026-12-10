@@ -16,6 +16,7 @@
     return [
       card({ bg: 'bg_ice', sprites: [['fish2', 40, 24, 10, 20], ['penguin', 50, 66, 11]], badge: '오늘 할 일', title: '펭귄게임을 만들어요!', text: '하늘에서 떨어지는 <b>물고기</b>를 펭귄이 받아 먹어요.', ok: '시작!' }),
       add('bg_ice', 0), lock('bg_ice', 0), add('penguin', 0), add('fish2', 0),
+      card({ bg: 'bg_ice', sprites: [['penguin', 50, 64, 12]], badge: '먼저 할 일', title: '방향키로 펭귄을 움직여요', text: '<b>← →</b> 키를 누르고 있으면 펭귄이 옆으로 걸어가게 만들어요.' }),
       blk(p, ['when_run'], { why: '방향키로 펭귄을 움직여요.' }),
       blk(p, ['when_run', 'repeat_forever']),
       blk(p, IF),
@@ -34,6 +35,7 @@
       blk(f, ['when_run', 'hide', 'repeat_forever']),
       blk(f, R),
       blk(f, [...R, 'create_clone'], { why: '1초마다 물고기 복제본을 만들어요.' }),
+      card({ bg: 'bg_ice', sprites: [['fish2', 26, 20, 9, 20], ['fish2', 56, 36, 9, 20], ['fish2', 78, 16, 9, 20]], badge: '다음에 할 일', title: '복제본 물고기가 떨어져요', text: '물고기 <b>복제본</b>이 하늘 아무 곳에서 나와 아래로 떨어지게 해요.' }),
       blk(f, ['when_clone_start'], { why: '복제본 물고기가 떨어지게 해요.' }),
       blk(f, ['when_clone_start', 'show']),
       blk(f, M),

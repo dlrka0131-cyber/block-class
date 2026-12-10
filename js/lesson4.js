@@ -16,6 +16,7 @@
     return [
       card({ bg: 'bg_meadow', sprites: [['mole', 50, 62, 14]], badge: '오늘 할 일', title: '두더지잡기를 만들어요!', text: '두더지가 <b>여기저기</b> 나타나고, 잡으면 <b>점수</b>가 올라가요.', ok: '시작!' }),
       add('bg_meadow', 0), lock('bg_meadow', 0), add('mole', 0),
+      card({ bg: 'bg_meadow', sprites: [['mole', 30, 56, 11], ['mole', 68, 46, 11]], badge: '먼저 할 일', title: '두더지가 여기저기 나타나요', text: '<b>무작위 수</b>로 두더지가 아무 곳에나 뿅 나타나게 만들어요.' }),
       blk(m, ['when_run'], { why: '두더지가 여기저기 나타나게 해요.' }),
       blk(m, ['when_run', 'repeat_forever']),
       blk(m, F),

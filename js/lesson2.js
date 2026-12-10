@@ -11,6 +11,7 @@
       card({ bg: 'bg_sky', sprites: [['rocket_up', 50, 62, 9]], badge: '오늘 할 일', title: '우주여행을 떠나요!',
         text: '로켓을 하늘 높이 날려서 <b>우주</b>까지 가 볼 거예요.', ok: '시작!' }),
       add('bg_sky', 0), lock('bg_sky', 0), add('rocket_up', 0),
+      card({ bg: 'bg_sky', sprites: [['rocket_up', 50, 56, 9]], badge: '먼저 할 일', title: '로켓이 하늘로 날아가요', text: '시작하기를 누르면 로켓이 <b>하늘 위</b>로 날아가게 만들어요.' }),
       blk(r1, ['when_run'], { why: '시작하기를 누르면 로켓이 날아가게 해요.' }),
       blk(r1, MV),
       num(r1, MV, 'Y', 300, { what: '<b>y</b>', why: '300은 화면 <b>위쪽 밖</b>이에요.' }),
