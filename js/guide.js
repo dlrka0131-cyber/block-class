@@ -32,7 +32,7 @@
   // 안내 문장 속 블록 모양
   const LABEL = {
     when_run: '시작하기 버튼을 클릭했을 때', when_object_click: '오브젝트를 클릭했을 때', when_key: '키를 눌렀을 때', when_scene_start: '장면이 시작되었을 때',
-    start_scene: '장면 시작하기', wait_secs: '초 기다리기', repeat_basic: '번 반복하기', repeat_forever: '계속 반복하기', repeat_until: '이 될 때까지 반복하기',
+    start_scene: '장면 시작하기', wait_secs: '초 기다리기', wait_val: '초 기다리기', move_to_obj: '위치로 이동하기', look_at: '쪽 바라보기', move_dir: '이동 방향으로 움직이기', add_op: '+', score_value: '점수', repeat_basic: '번 반복하기', repeat_forever: '계속 반복하기', repeat_until: '이 될 때까지 반복하기',
     if_then: '만일 (이)라면', stop_code: '코드 멈추기', create_clone: '자신의 복제본 만들기', delete_clone: '이 복제본 삭제하기', when_clone_start: '복제본이 처음 생성되었을 때',
     move_xy_secs: '2 초 동안 위치로 이동하기', move_to_xy: 'x: y: 위치로 이동하기', change_x: 'x 좌표를 바꾸기', change_y: 'y 좌표를 바꾸기', rotate_by: '방향을 회전하기',
     show: '모양 보이기', hide: '모양 숨기기', set_costume: '모양으로 바꾸기', change_size: '크기를 바꾸기', set_size: '크기를 정하기', add_effect: '효과 주기', erase_effects: '효과 모두 지우기',

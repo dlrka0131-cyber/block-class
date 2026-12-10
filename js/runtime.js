@@ -3,7 +3,7 @@
   const tops = o => (o.script && o.script.blocks && o.script.blocks.blocks) || [];
   const num = v => { const n = Number(v); return isFinite(n) ? n : 0; };
   const KEYMAP = { ' ': 'space', Spacebar: 'space', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
-  const MAX_CLONES = 300;
+  const MAX_CLONES = 500;
 
   class Runtime {
     constructor(app) {
@@ -85,6 +85,8 @@
           const a = num(f.A), c = num(f.B), lo = Math.min(a, c), hi = Math.max(a, c);
           return Number.isInteger(lo) && Number.isInteger(hi) ? lo + Math.floor(Math.random() * (hi - lo + 1)) : lo + Math.random() * (hi - lo);
         }
+        case 'score_value': return this.app.vars.score;
+        case 'add_op': return num(this.inVal(b, 'A', o)) + num(this.inVal(b, 'B', o));
         case 'timer_value': return Math.round(this.timerVal() * 10) / 10;
         case 'touching': return this.app.stage.touching(o, f.WHAT);
         case 'key_pressed': return this.keys.has(f.KEY);
@@ -137,6 +139,18 @@
           for (let i = 1; i <= n; i++) { o.x = sx + (tx - sx) * i / n; o.y = sy + (ty - sy) * i / n; app.stage.dirty = true; if (i < n) yield; }
           break;
         }
+        case 'wait_val': {
+          const end = performance.now() + Math.max(0, num(this.inVal(b, 'SEC', o))) * 1000;
+          while (performance.now() < end) yield;
+          break;
+        }
+        case 'move_to_obj': { const p = this.posOf(f.WHO); if (p) { o.x = p.x; o.y = p.y; } break; }
+        case 'look_at': {
+          const p = this.posOf(f.WHO);
+          if (p && (p.x !== o.x || p.y !== o.y)) o.rotation = Math.atan2(-(p.y - o.y), p.x - o.x) * 180 / Math.PI;
+          break;
+        }
+        case 'move_dir': { const r = o.rotation * Math.PI / 180; o.x += num(f.N) * Math.cos(r); o.y -= num(f.N) * Math.sin(r); break; }
         case 'move_to_xy': o.x = num(this.inVal(b, 'X', o)); o.y = num(this.inVal(b, 'Y', o)); break;
         case 'change_x': o.x += num(f.N); break;
         case 'change_y': o.y += num(f.N); break;
@@ -169,13 +183,21 @@
       app.stage.dirty = true;
     }
 
+    // 마우스포인터나 다른 오브젝트(복제본 아닌 진짜)의 위치
+    posOf(who) {
+      const st = this.app.stage;
+      if (who === 'mouse') return st.mouse ? { x: st.mouse.x - STAGE_W / 2, y: STAGE_H / 2 - st.mouse.y } : null;
+      const t = this.app.objects.find(x => x.id === who && !x.clone);
+      return t ? { x: t.x, y: t.y } : null;
+    }
+
     // ---------- 복제본 ----------
     clone(o) {
       const app = this.app;
       if (app.objects.filter(x => x.clone).length >= MAX_CLONES) return;
       const c = { ...o, id: 'c' + (++this.cid), clone: true, parent: o.parent || o.id, effects: { ...o.effects } };
       delete c.dead;
-      app.objects.splice(app.objects.indexOf(o), 0, c);
+      app.objects.splice(app.objects.indexOf(o) + 1, 0, c);
       this.log.push({ type: 'clone', id: c.parent });
       for (const b of tops(c)) if (b.type === 'when_clone_start') this.spawn(c, b);
     }

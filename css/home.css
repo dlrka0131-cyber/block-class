@@ -104,3 +104,14 @@ html, body { background: linear-gradient(#86cfff 0%, #bfe6ff 45%, #e3f5ff 85%) f
 .mid { background: none; }
 .info b { white-space: nowrap; }
 .info b.long { font-size: clamp(17px, 2.25vh, 21px); letter-spacing: -1px; }
+
+/* 10차시: 5칸 × 2줄 */
+.cards { grid-template-columns: repeat(5, 1fr); gap: 1.8vh 16px; }
+.board { width: min(1400px, calc(100% - 40px)); max-width: 1400px; }
+.card .art { height: clamp(80px, 17vh, 175px); }
+.info { padding: 1vh 10px 1.2vh 12px; gap: 6px; }
+.info b { font-size: clamp(17px, 2.3vh, 22px); }
+.info b.long { font-size: clamp(15px, 2vh, 19px); letter-spacing: -1px; }
+.info small { font-size: clamp(12px, 1.55vh, 14px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.go { width: 32px; height: 32px; }
+.tag { font-size: 16px; padding: 3px 10px 4px; }

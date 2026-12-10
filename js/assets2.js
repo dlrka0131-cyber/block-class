@@ -42,6 +42,17 @@
       <path d="M170 270l40-92h60l40 92z" fill="#fff"/>${[0, 1, 2, 3, 4, 5].map(i => { const y0 = 178 + i * 15.3, y1 = y0 + 15.3, l0 = 210 - (y0 - 178) * 40 / 92, l1 = 210 - (y1 - 178) * 40 / 92, w0 = 60 + (y0 - 178) * 80 / 92, w1 = 60 + (y1 - 178) * 80 / 92; let d = ''; for (let j = 0; j < 4; j++) if ((i + j) % 2 === 0) d += `M${(l0 + w0 * j / 4).toFixed(1)} ${y0.toFixed(1)}L${(l0 + w0 * (j + 1) / 4).toFixed(1)} ${y0.toFixed(1)}L${(l1 + w1 * (j + 1) / 4).toFixed(1)} ${y1.toFixed(1)}L${(l1 + w1 * j / 4).toFixed(1)} ${y1.toFixed(1)}z`; return `<path d="${d}" fill="#ff8fb3"/>`; }).join('')}
       ${[[60, 200, 1.2, '#ff5d6c'], [420, 196, 1, '#a46cf0'], [130, 224, .7, '#ffb02e']].map(([x, y, k, c]) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-8 0q-2 18 0 28h16q2-10 0-28z" fill="#fff4e0" stroke="#5b3b2e" stroke-width="2.4"/><path d="M-34 2c0-24 18-36 34-36s34 12 34 36z" fill="${c}" stroke="#5b3b2e" stroke-width="2.4" stroke-linejoin="round"/><circle cx="-16" cy="-12" r="5" fill="#fff"/><circle cx="8" cy="-22" r="4" fill="#fff"/><circle cx="20" cy="-6" r="5" fill="#fff"/></g>`).join('')}
       ${[[340, 214, '#ffd23f'], [30, 236, '#ff8fb3'], [460, 240, '#8fd3ff'], [300, 248, '#c77dff']].map(([x, y, c]) => `<g transform="translate(${x} ${y})"><path d="M0 0v14" stroke="#4fae4a" stroke-width="3"/>${[0, 72, 144, 216, 288].map(r => `<ellipse cx="0" cy="-7" rx="4.5" ry="7" fill="${c}" transform="rotate(${r})"/>`).join('')}<circle r="4" fill="#fff6c9"/></g>`).join('')}`],
+    night: ['할로윈 밤', () => `${sky('s9', '#2a1f5c', '#7a58b0')}${stars(40, [0, 0, 480, 150])}
+      <circle cx="372" cy="78" r="48" fill="#fff1c2"/><circle cx="352" cy="64" r="8" fill="#f3dc9a"/><circle cx="388" cy="96" r="6" fill="#f3dc9a"/><circle cx="394" cy="60" r="4" fill="#f3dc9a"/>
+      ${[[120, 60, 1], [200, 96, .7], [430, 150, .8]].map(([x, y, k]) => `<path transform="translate(${x} ${y}) scale(${k})" d="M0 0q8-10 16-2q4-6 8 0q4-6 8 0q8-8 16 2q-10-2-16 6q-8-4-16 0q-8-8-16-6z" fill="#1b1430"/>`).join('')}
+      <path d="M0 196c90-34 200-36 300-16s140-6 180-12v102H0z" fill="#3a2d6e"/><path d="M0 226c120-18 260-12 480-6v50H0z" fill="#2a2152"/>
+      <path d="M40 228c0-40-6-70 4-100M44 160q-20-14-28-34M44 140q18-10 22-30M42 184q-16-4-24-18" fill="none" stroke="#1b1430" stroke-width="8" stroke-linecap="round"/>
+      <g fill="#1b1430">${[...Array(9)].map((_, i) => `<path d="M${300 + i * 20} 236v-26l5-7 5 7v26z"/>`).join('')}<rect x="296" y="214" width="184" height="5"/></g>
+      ${[[150, 232, .5], [214, 240, .38], [104, 246, .32]].map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})" stroke="#5b3b2e" stroke-width="4"><ellipse cx="-16" cy="0" rx="18" ry="22" fill="#ff922b"/><ellipse cx="16" cy="0" rx="18" ry="22" fill="#ff922b"/><ellipse cx="0" cy="0" rx="20" ry="24" fill="#ffa53d"/><path d="M0-22q-2-8 4-12" fill="none" stroke="#5b7f2e" stroke-width="6"/></g>`).join('')}`],
+    garden: ['잔디 마당', () => `<rect width="480" height="270" fill="#9bd36f"/>${(() => { let d = ''; for (let y = 0; y < 270; y += 30) for (let x = 0; x < 480; x += 30) if ((x + y) / 30 % 2 === 0) d += `M${x} ${y}h30v30h-30z`; return `<path d="${d}" fill="#a8dc7e"/>`; })()}
+      <rect x="4" y="4" width="472" height="262" rx="14" fill="none" stroke="#6aa84f" stroke-width="8"/>
+      ${[[30, 30, '#fff'], [450, 36, '#ffd23f'], [36, 240, '#ff8fb3'], [446, 236, '#fff']].map(([x, y, c]) => `<g transform="translate(${x} ${y})">${[0, 72, 144, 216, 288].map(r => `<ellipse cx="0" cy="-5" rx="3.4" ry="5" fill="${c}" transform="rotate(${r})"/>`).join('')}<circle r="2.6" fill="#ffb02e"/></g>`).join('')}
+      ${[[120, 60], [360, 210], [240, 160], [80, 180], [400, 100]].map(([x, y]) => `<path d="M${x} ${y}l3-7 3 7 3-8 3 8" fill="none" stroke="#7cc255" stroke-width="2" stroke-linecap="round"/>`).join('')}`],
     win: ['축하 무대', () => `${sky('s7', '#ffd56b', '#ff9fb5')}<g opacity=".35" fill="#fff">${[...Array(10)].map((_, i) => `<path d="M240 300L${i * 54 - 10} -10h24z"/>`).join('')}</g>
       ${(() => { let s = ''; for (let i = 0; i < 60; i++) { const x = rnd() * 480, y = rnd() * 240, c = ['#ff5d5d', '#4bb3ff', '#7be08c', '#c77dff', '#fff'][i % 5]; s += `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="6" height="10" rx="1" fill="${c}" transform="rotate(${(rnd() * 90).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`; } return s; })()}
       <rect y="220" width="480" height="50" fill="#c9693a"/><path d="M0 220h480" stroke="#8a4425" stroke-width="4"/>`]
@@ -118,6 +129,49 @@
     <path d="M30 80v4M34 79v4M64 79v4M68 80v4" stroke="#c98f70" stroke-width="1.6" stroke-linecap="round"/>
     ${hit ? `<circle cx="61" cy="27" r="7" fill="#ff9fb3" ${O2}/><path d="M78 40q4-6 0-10q-4 4 0 10z" fill="#8fd3ff" stroke="#4aa3d8" stroke-width="1.4"/>
       <g fill="#ffd23f" stroke="#c98a00" stroke-width="1.4" stroke-linejoin="round"><path d="M22 14l2.6 5.2 5.6.8-4 4 1 5.6-5.2-2.8-5 2.8 1-5.6-4-4 5.6-.8z"/><path d="M80 8l2 4 4.4.6-3.2 3 .8 4.4-4-2-4 2 .8-4.4-3.2-3 4.4-.6z"/><path d="M44 8l1.6 3.2 3.4.4-2.4 2.4.6 3.4-3.2-1.6-3 1.6.6-3.4-2.4-2.4 3.4-.4z"/></g>` : ''}`;
+
+  // ---------- 9차시 할로윈 호박전쟁 ----------
+  // 비행기: 오른쪽을 보는 복엽기, 조종석에 3차시 로봇
+  const plane = `<g ${O2}><circle cx="40" cy="74" r="6" fill="#3b4a6b"/><circle cx="84" cy="74" r="6" fill="#3b4a6b"/></g><path d="M44 62l-4 12M80 62l4 12" stroke="#5b3b2e" stroke-width="3" stroke-linecap="round"/>
+    <rect x="30" y="58" width="60" height="9" rx="4.5" fill="#ffc93c" ${O}/>
+    <g ${O}><path d="M10 48c-6-18 4-24 12-16l6 10z" fill="#ff5d6c"/><path d="M14 34h84c12 0 18 8 18 14s-6 16-18 16H24C12 64 6 52 14 34z" fill="#ff5d6c"/>
+    <rect x="28" y="28" width="64" height="9" rx="4.5" fill="#ffc93c"/>
+    <circle cx="114" cy="49" r="7" fill="#ffd23f"/><ellipse cx="121" cy="49" rx="3.4" ry="22" fill="#e6edf5"/></g>
+    <path d="M22 50h80" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/><circle cx="100" cy="42" r="2.6" fill="#fff" opacity=".8"/>
+    <path d="M62 8V2" ${O}/><circle cx="62" cy="2.6" r="2.6" fill="#ffd23f" ${O2}/>
+    <rect x="46" y="6" width="32" height="26" rx="10" fill="#8ad4ff" ${O}/><rect x="51" y="11" width="22" height="15" rx="6" fill="#f2fbff"/>${eye(57, 18, 3)}${eye(67, 18, 3)}<circle cx="54" cy="23" r="2" fill="#ff9fb3"/><circle cx="70" cy="23" r="2" fill="#ff9fb3"/>`;
+  // 호박: 무섭지 않은 호박등 (둥근 눈, 웃는 입, 분홍 볼)
+  const pumpkin = `<path d="M40 16q-2-10 6-14" fill="none" stroke="#5b7f2e" stroke-width="5" stroke-linecap="round"/><path d="M44 10q12-8 20 0q-10 8-20 0z" fill="#6cc04a" ${O2}/>
+    <g ${O}><ellipse cx="22" cy="44" rx="18" ry="26" fill="#ff922b"/><ellipse cx="58" cy="44" rx="18" ry="26" fill="#ff922b"/><ellipse cx="40" cy="44" rx="20" ry="28" fill="#ffa53d"/></g>
+    <path d="M28 22q-6 22 0 44M52 22q6 22 0 44" fill="none" stroke="#e8761a" stroke-width="2.4" stroke-linecap="round"/>
+    ${eye(30, 38, 5.6)}${eye(50, 38, 5.6)}<circle cx="28.4" cy="40.6" r="1.3" fill="#fff"/><circle cx="48.4" cy="40.6" r="1.3" fill="#fff"/>
+    <path d="M32 50q8 9 16 0z" fill="#5b2a0a" stroke="#5b2a0a" stroke-width="2" stroke-linejoin="round"/><path d="M38 51h4v3h-4z" fill="#fff"/>
+    <circle cx="20" cy="48" r="4.6" fill="#ff7b8a" opacity=".7"/><circle cx="60" cy="48" r="4.6" fill="#ff7b8a" opacity=".7"/><path d="M14 26q2-6 8-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>`;
+  // 사탕 (총알 대신)
+  const candy = `<g ${O2}><path d="M14 17L2 6v22z" fill="#ffb3d4"/><path d="M46 17L58 6v22z" fill="#ffb3d4"/></g>
+    <defs><clipPath id="cdy"><ellipse cx="30" cy="17" rx="17" ry="13"/></clipPath></defs>
+    <ellipse cx="30" cy="17" rx="17" ry="13" fill="#ff6fae"/><g clip-path="url(#cdy)" fill="#fff">${[0, 1, 2, 3].map(i => `<path d="M${6 + i * 12} 34l10-34h5l-10 34z"/>`).join('')}</g>
+    <ellipse cx="30" cy="17" rx="17" ry="13" fill="none" ${O2}/><path d="M20 11q4-4 9-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>`;
+  // 박쥐 (확장 아이디어용)
+  const bat = `<g ${O2}><path d="M34 28C24 12 10 10 2 16c6 2 8 8 6 12 6-4 12 0 14 6 4-4 10-4 12-6zM56 28c10-16 24-18 32-12-6 2-8 8-6 12-6-4-12 0-14 6-4-4-10-4-12-6z" fill="#7a68b0"/>
+    <path d="M36 14l2-10 6 8M54 14l-2-10-6 8" fill="#7a68b0"/><ellipse cx="45" cy="28" rx="14" ry="15" fill="#8b79c2"/></g>
+    ${eye(40, 25, 3.4)}${eye(50, 25, 3.4)}<circle cx="35" cy="32" r="2.6" fill="#ff9fb3" opacity=".8"/><circle cx="55" cy="32" r="2.6" fill="#ff9fb3" opacity=".8"/>
+    <path d="M41 33q4 3 8 0" fill="none" stroke="#5b3b2e" stroke-width="1.8" stroke-linecap="round"/><path d="M42 34l1 3 1-2.6M48 34l-1 3-1-2.6" fill="#fff"/>`;
+
+  // ---------- 10차시 뱀게임 ----------
+  // 뱀 머리(위에서 본 모습, 오른쪽을 봄)와 몸통
+  const snakeHead = `<path d="M50 30h7l3-4M57 30l3 4" fill="none" stroke="#ff5d7a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M30 8c14 0 22 10 22 22S44 52 30 52 6 44 6 30 16 8 30 8z" fill="#5fbf4a" ${O}/>
+    <circle cx="20" cy="30" r="5" fill="#86d66e"/><circle cx="14" cy="20" r="2.6" fill="#86d66e"/><circle cx="14" cy="40" r="2.6" fill="#86d66e"/>
+    ${eye(38, 20, 5.2)}${eye(38, 40, 5.2)}`;
+  // 몸통은 테두리 없이 가운데가 밝은 공 모양: 수백 개가 겹쳐도 매끈한 관처럼 보인다
+  const snakeBody = `<defs><radialGradient id="sb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#a6e88a"/><stop offset=".55" stop-color="#5fbf4a"/><stop offset=".85" stop-color="#3f9a35"/><stop offset="1" stop-color="#2f7a2a"/></radialGradient></defs><circle cx="30" cy="30" r="20" fill="url(#sb)"/>`;
+  const apple2 = `<defs><radialGradient id="ra" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#ff8f8f"/><stop offset=".6" stop-color="#ff4a5a"/><stop offset="1" stop-color="#d92b3e"/></radialGradient></defs>
+    <path d="M32 16q0-8 4-12" fill="none" ${O}/><path d="M34 12q10-10 20-4q-8 10-20 4z" fill="#6cc04a" ${O2}/>
+    <path d="M32 18c-6-6-26-6-26 16 0 16 12 28 20 28 3 0 4-2 6-2s3 2 6 2c8 0 20-12 20-28 0-22-20-22-26-16z" fill="url(#ra)" ${O}/><path d="M15 30q2-6 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/>`;
+  const flowerW = `<g ${O2}>${[0, 45, 90, 135, 180, 225, 270, 315].map(r => `<ellipse cx="35" cy="14" rx="9" ry="13" fill="#fff" transform="rotate(${r} 35 35)"/>`).join('')}</g>
+    <circle cx="35" cy="35" r="14" fill="#ffd23f" ${O2}/>${eye(30, 33, 2.8)}${eye(40, 33, 2.8)}<circle cx="26" cy="39" r="2.4" fill="#ff9fb3"/><circle cx="44" cy="39" r="2.4" fill="#ff9fb3"/>
+    <path d="M31 39q4 4 8 0" fill="none" stroke="#5b3b2e" stroke-width="1.8" stroke-linecap="round"/>`;
   const W = 10; // 미로 벽 두께
   const mazeLines = [[16, 16, 464, 16], [16, 254, 464, 254], [16, 16, 16, 254], [464, 16, 464, 254], [110, 254, 110, 140], [16, 80, 330, 80], [110, 140, 250, 140], [250, 140, 250, 205], [330, 140, 330, 254], [400, 80, 400, 254], [175, 200, 250, 200]];
   const SP = {
@@ -144,7 +198,14 @@
     gapple: ['황금사과', '0 0 64 64', gapple, { size0: 40, pos0: [190, -90] }],
     carrot: ['당근', '0 0 50 80', carrot, { size0: 30, pos0: [-190, -10] }],
     strawberry: ['딸기', '0 0 56 64', strawberry, { size0: 38, pos0: [120, 80] }],
-    broccoli: ['브로콜리', '0 0 70 70', broccoli, { size0: 44, pos0: [20, 60] }]
+    broccoli: ['브로콜리', '0 0 70 70', broccoli, { size0: 44, pos0: [20, 60] }],
+    plane: ['비행기', '0 0 128 82', plane, { size0: 72, pos0: [-170, 0] }],
+    pumpkin: ['호박', '0 0 80 76', pumpkin, { size0: 50, pos0: [190, 60] }],
+    candy: ['사탕', '0 0 60 34', candy, { size0: 26, pos0: [-100, -100] }],
+    bat: ['박쥐', '0 0 90 50', bat, { size0: 50, pos0: [120, 90] }],
+    snake: ['뱀', '0 0 60 60', snakeHead, { size0: 30, pos0: [-120, 0], costumes: [['뱀 머리', snakeHead], ['뱀 몸통', snakeBody]] }],
+    apple2: ['사과', '0 0 64 64', apple2, { size0: 30, pos0: [100, 40] }],
+    flower_w: ['하얀 꽃', '0 0 70 70', flowerW, { size0: 38, pos0: [60, -70] }]
   };
   const word = (t, fill) => `<text x="150" y="58" text-anchor="middle" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-weight="900" font-size="52" fill="${fill}" stroke="#fff" stroke-width="10" paint-order="stroke" stroke-linejoin="round">${t}</text>`;
   const WORDS = { word_over: ['게임 오버', word('게임 오버', '#ff3b3b')], word_win: ['탈출 성공', word('탈출 성공!', '#ff7a00')], word_end: ['게임 끝', word('게임 끝', '#ff3b3b')] };

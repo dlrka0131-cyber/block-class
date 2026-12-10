@@ -33,6 +33,11 @@
     if (window.app) for (const o of app.objects) if (!o.clone && o.kind === 'sprite' && o !== me && (!me || o.scene === me.scene)) list.push([o.name, o.id]);
     return list;
   }
+  function objOptions() {
+    const me = curObj(), list = [['마우스포인터', 'mouse']];
+    if (window.app) for (const o of app.objects) if (!o.clone && o.kind === 'sprite' && o !== me && (!me || o.scene === me.scene)) list.push([o.name, o.id]);
+    return list;
+  }
   function costumeOptions() {
     const me = curObj(), list = [['다음', 'next'], ['이전', 'prev']];
     const a = me && ASSETS[me.asset];
@@ -55,7 +60,7 @@
   Blockly.fieldRegistry.register('field_loose', class extends LooseDropdown {
     static fromJson(o) { return new this(window[o.optionsFn]); }
   });
-  window.touchOptions = touchOptions; window.costumeOptions = costumeOptions; window.sceneOptions = sceneOptions;
+  window.touchOptions = touchOptions; window.objOptions = objOptions; window.costumeOptions = costumeOptions; window.sceneOptions = sceneOptions;
   const DYN = (name, fn) => ({ type: 'field_loose', name, optionsFn: fn });
 
   const st = (o, style) => ({ previousStatement: null, nextStatement: null, style, ...o });
@@ -67,6 +72,7 @@
     { type: 'when_scene_start', message0: '%1 장면이 시작되었을 때', args0: [IMG(ICON.scene, '장면')], nextStatement: null, style: 'start_blocks' },
     st({ type: 'start_scene', message0: '%1 장면 시작하기 %2', args0: [DYN('SCENE', 'sceneOptions'), IMG(ICON.sceneGo, '장면')] }, 'start_blocks'),
     // ---- 흐름 ----
+    st({ type: 'wait_val', message0: '%1 초 기다리기 %2', args0: [VAL('SEC', 'Number'), IMG(ICON.wait, '기다리기')], inputsInline: true }, 'flow_blocks'),
     st({ type: 'wait_secs', message0: '%1 초 기다리기 %2', args0: [NUM('SEC', 1, { min: 0, max: 60, precision: 0.1 }), IMG(ICON.wait, '기다리기')] }, 'flow_blocks'),
     st({ type: 'repeat_basic', message0: '%1 번 반복하기 %2 %3 %4', args0: [NUM('COUNT', 10, { min: 0, max: 1000, precision: 1 }), IMG(ICON.loop, '반복'), { type: 'input_dummy' }, { type: 'input_statement', name: 'DO' }] }, 'flow_blocks'),
     { type: 'repeat_forever', message0: '계속 반복하기 %1 %2 %3', args0: [IMG(ICON.loop, '반복'), { type: 'input_dummy' }, { type: 'input_statement', name: 'DO' }], previousStatement: null, style: 'flow_blocks' },
@@ -81,6 +87,9 @@
     st({ type: 'move_to_xy', message0: 'x: %1 y: %2 위치로 이동하기 %3', args0: [VAL('X', 'Number'), VAL('Y', 'Number'), IMG(ICON.move, '움직임')], inputsInline: true }, 'move_blocks'),
     st({ type: 'change_x', message0: 'x 좌표를 %1 만큼 바꾸기 %2', args0: [NUM('N', 10), IMG(ICON.move, '움직임')] }, 'move_blocks'),
     st({ type: 'change_y', message0: 'y 좌표를 %1 만큼 바꾸기 %2', args0: [NUM('N', 10), IMG(ICON.move, '움직임')] }, 'move_blocks'),
+    st({ type: 'move_to_obj', message0: '%1 위치로 이동하기 %2', args0: [DYN('WHO', 'objOptions'), IMG(ICON.move, '움직임')] }, 'move_blocks'),
+    st({ type: 'look_at', message0: '%1 쪽 바라보기 %2', args0: [DYN('WHO', 'objOptions'), IMG(ICON.rotate, '움직임')] }, 'move_blocks'),
+    st({ type: 'move_dir', message0: '이동 방향으로 %1 만큼 움직이기 %2', args0: [NUM('N', 10), IMG(ICON.move, '움직임')] }, 'move_blocks'),
     st({ type: 'rotate_by', message0: '방향을 %1 도 회전하기 %2', args0: [NUM('DEG', 10, { min: -360, max: 360 }), IMG(ICON.rotate, '움직임')] }, 'move_blocks'),
     // ---- 생김새 ----
     st({ type: 'show', message0: '모양 보이기 %1', args0: [IMG(ICON.looks, '생김새')] }, 'looks_blocks'),
@@ -99,8 +108,10 @@
     { type: 'random', message0: '%1 부터 %2 사이의 무작위 수', args0: [NUM('A', 0), NUM('B', 10)], output: 'Number', style: 'calc_blocks' },
     { type: 'timer_value', message0: '초시계 값', output: 'Number', style: 'calc_blocks' },
     st({ type: 'timer_ctl', message0: '초시계 %1 %2', args0: [{ type: 'field_dropdown', name: 'ACT', options: [['시작하기', 'start'], ['정지하기', 'stop'], ['초기화하기', 'reset']] }, IMG(ICON.calc, '계산')] }, 'calc_blocks'),
+    { type: 'add_op', message0: '%1 + %2', args0: [VAL('A', 'Number'), VAL('B', 'Number')], inputsInline: true, output: 'Number', style: 'calc_blocks' },
     { type: 'num', message0: '%1', args0: [NUM('N', 0)], output: 'Number', style: 'calc_blocks' },
     // ---- 자료 ----
+    { type: 'score_value', message0: '점수', output: 'Number', style: 'data_blocks' },
     st({ type: 'change_score', message0: '점수 에 %1 만큼 더하기 %2', args0: [NUM('N', 1), IMG(ICON.data, '자료')] }, 'data_blocks')
   ]);
 
@@ -112,7 +123,9 @@
     move_to_xy: { X: N(0), Y: N(0) },
     compare: { A: N(10), B: N(10) },
     if_then: { COND: T() },
-    repeat_until: { COND: T() }
+    repeat_until: { COND: T() },
+    wait_val: { SEC: N(1) },
+    add_op: { A: N(1), B: N(1) }
   };
 
   // 도톰한 블록 모양 (글씨 여백 넉넉히)
@@ -179,9 +192,9 @@
   window.BLOCK_CAT = {};
   for (const [c, types] of Object.entries({
     start: 'when_run when_object_click when_key when_scene_start start_scene',
-    flow: 'wait_secs repeat_basic repeat_forever repeat_until if_then stop_code create_clone delete_clone when_clone_start',
-    move: 'move_xy_secs move_to_xy change_x change_y rotate_by',
+    flow: 'wait_secs wait_val repeat_basic repeat_forever repeat_until if_then stop_code create_clone delete_clone when_clone_start',
+    move: 'move_xy_secs move_to_xy move_to_obj look_at move_dir change_x change_y rotate_by',
     looks: 'show hide set_costume change_size set_size add_effect erase_effects',
-    judge: 'touching key_pressed compare', calc: 'random timer_value timer_ctl', data: 'change_score'
+    judge: 'touching key_pressed compare', calc: 'random timer_value timer_ctl add_op', data: 'change_score score_value'
   })) for (const t of types.split(' ')) BLOCK_CAT[t] = c;
 })();
