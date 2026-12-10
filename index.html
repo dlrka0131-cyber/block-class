@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>블록 코딩 교실</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dongle:wght@700&display=swap">
+<link rel="stylesheet" href="css/home.css?v=31">
+</head>
+<body>
+<header class="hero">
+  <svg class="hero-bg" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g fill="#fff" opacity=".9"><g transform="translate(150 70)"><ellipse cx="0" cy="14" rx="54" ry="20"/><circle cx="-22" cy="2" r="22"/><circle cx="12" cy="-8" r="28"/><circle cx="40" cy="8" r="18"/></g>
+    <g transform="translate(1250 110) scale(.8)"><ellipse cx="0" cy="14" rx="54" ry="20"/><circle cx="-22" cy="2" r="22"/><circle cx="12" cy="-8" r="28"/><circle cx="40" cy="8" r="18"/></g>
+    <g transform="translate(1010 50) scale(.5)"><ellipse cx="0" cy="14" rx="54" ry="20"/><circle cx="-22" cy="2" r="22"/><circle cx="12" cy="-8" r="28"/><circle cx="40" cy="8" r="18"/></g></g>
+  </svg>
+  <div class="hero-in">
+    <h1>블록 코딩 교실</h1>
+    <p>블록을 차곡차곡 쌓아서 나만의 게임을 만들어요</p>
+  </div>
+</header>
+<div class="mid">
+<section class="board">
+  <div class="board-head"><span class="pin"></span><h2>오늘 배울 수업을 골라요</h2></div>
+  <main class="cards" id="cards"></main>
+</section>
+</div>
+<footer class="site-foot">
+  <svg class="foot-hill" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C180 10 360 8 540 26S900 60 1080 34 1340 6 1440 20V90H0z" fill="#8fd46a"/><path d="M0 62C240 40 480 44 720 56S1200 70 1440 50V90H0z" fill="#6cc04a"/></svg>
+  <div class="foot-in">
+    <span class="foot-brand">블록 코딩 교실</span><span class="foot-sub">제작 : 김정이 선생님<span id="tLink" hidden> · <a href="teacher.html">선생님</a></span></span>
+  </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="js/assets.js?v=20"></script>
+<script src="js/assets2.js?v=23"></script>
+<script src="js/gate.js?v=23"></script>
+<script src="js/home.js?v=25"></script>
+<script>
+  let open = null, teacher = false;
+  const draw = () => renderCards(document.getElementById('cards'), open, teacher);
+  GATE.watch(o => { open = o; draw(); });
+  GATE.onAuth(u => { teacher = !!u; draw(); });
+  draw();
+  document.getElementById('tLink').hidden = !GATE.LOCK_ENABLED;
+</script>
+</body>
+</html>
