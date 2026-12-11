@@ -221,9 +221,10 @@
     const stop = () => ({ msg: () => `${C.STOP}를 눌러요.`, check: () => !app.running, glow: () => ['stop'], solve: () => app.setRunning(false) });
     // 코드 작게 보기 (- 단추)
     const ZOOM = '<span class="chip c-zoom"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 10h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>';
-    const zoomOut = (getO, why) => ensure(getO, {
+    // to: 목표 크기(− 한 번 0.75, 두 번 0.625)
+    const zoomOut = (getO, why, to = 0.75) => ensure(getO, {
       msg: () => `${why ? why + ' ' : ''}${ZOOM}를 눌러서 코드를 <b>작게</b> 보여요.`,
-      check: () => app.ws.scale <= 0.76, glow: () => ['zoomout'], solve: () => app.ws.setScale(0.75)
+      check: () => app.ws.scale <= to + 0.01, glow: () => ['zoomout'], solve: () => app.ws.setScale(to)
     });
     // 단계 사이 안내 팝업: { bg, sprites, badge, title, text, todo, ok }
     const card = (c) => ({ card: c, manual: true, msg: () => `안내를 읽고 <b>${c.ok || '알겠어요!'}</b>를 눌러요.`, glow: () => [], solve: () => document.querySelector('#stepCard .sc-ok').click() });

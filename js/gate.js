@@ -1,4 +1,4 @@
-// 수업 목록 + 선생님이 연 수업만 들어갈 수 있게 하는 잠금 (파이어베이스 blockClassSettings/current)
+// 수업 목록 (첫 화면 카드·수업 페이지가 같이 씀)
 (function () {
   const LESSONS = [
     { n: 1, title: '숨은그림찾기', sub: '클릭했을 때 · 반복하기', page: 'lesson1.html', ready: true, img: 'bg_candy', color: '#ff7eb0' },
@@ -13,48 +13,13 @@
     { n: 10, title: '뱀게임', sub: '바라보기 · 점수만큼 길어지기', page: 'lesson10.html', ready: true, img: 'bg_garden', color: '#5cb83a', chars: [...[...Array(12)].map((_, i) => ['snake_2', 12 + i * 2.6, 48 + Math.sin(i / 2.5) * 5, 8, 0]), ['snake', 43, 48 + Math.sin(12 / 2.5) * 5 - 1, 10, 0], ['apple2', 68, 36, 11, 0]] }
   ];
 
-  // 잠금 켜기: 파이어베이스 규칙(blockClassSettings)을 넣은 뒤 true로 바꾸면 선생님 페이지로 열고 잠글 수 있다
-  const LOCK_ENABLED = false;
-
-  let auth = null, ref = null;
-  if (LOCK_ENABLED) try {
-    const app = firebase.initializeApp({
-      apiKey: 'AIzaSyAhg3BDuDCz-AfRtS87De1hv8gfZgzmCv8', authDomain: 'turtle-coding.firebaseapp.com', projectId: 'turtle-coding',
-      storageBucket: 'turtle-coding.firebasestorage.app', messagingSenderId: '198857698614', appId: '1:198857698614:web:d9efa609440752a848d797'
-    }, 'block-class');
-    auth = app.auth();
-    ref = app.firestore().collection('blockClassSettings').doc('current');
-  } catch (e) { console.warn('파이어베이스 연결 실패', e); }
-
-  // 잠금 정보를 못 불러오면(인터넷·규칙 문제) 수업이 멈추지 않도록 준비된 수업은 열어 둔다
-  const FALLBACK = LESSONS.filter(l => l.ready).map(l => l.n);
-
+  // 잠금 기능은 없앴다(외부 서비스·API 키 없음): 준비된 수업은 모두 열려 있다
+  const OPEN = LESSONS.filter(l => l.ready).map(l => l.n);
   const GATE = {
-    LESSONS, LOCK_ENABLED,
-    watch(ok) {
-      if (!ref) { ok(FALLBACK, true); return; }
-      ref.onSnapshot(s => ok((s.exists && s.data().open) || [], false), e => { console.warn('잠금 정보 오류', e); ok(FALLBACK, true); });
-    },
-    save: open => ref.set({ open, updated: Date.now() }),
-    onAuth: cb => auth ? auth.onAuthStateChanged(cb) : cb(null),
-    signIn: (n, pw) => auth.signInWithEmailAndPassword(n.trim().toLowerCase().replace(/\s+/g, '_') + '@turtle-coding.local', pw),
-    signOut: () => auth && auth.signOut(),
-
-    // 수업 페이지: 잠긴 수업이면 가림막을 띄운다 (선생님으로 로그인한 컴퓨터는 통과)
-    guard(n) {
-      let open = null, teacher = false;
-      const draw = () => {
-        const cover = document.getElementById('gateCover') || (() => {
-          const d = document.createElement('div'); d.id = 'gateCover'; d.className = 'gate-cover';
-          d.innerHTML = `<div class="gate-box"><svg viewBox="0 0 20 20"><rect x="4" y="9" width="12" height="9" rx="2" fill="currentColor"/><path d="M7 9V6a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-            <h2>아직 잠긴 수업이에요</h2><p>선생님이 열어 주면 할 수 있어요.</p><a href="index.html">수업 목록으로</a></div>`;
-          document.body.appendChild(d); return d;
-        })();
-        cover.hidden = teacher || (open !== null && open.includes(n));
-      };
-      const start = () => { draw(); GATE.watch(o => { open = o; draw(); }); GATE.onAuth(u => { teacher = !!u; draw(); }); };
-      if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
-    }
+    LESSONS, LOCK_ENABLED: false,
+    watch(ok) { ok(OPEN, true); },
+    onAuth: cb => cb(null),
+    guard() {}
   };
   window.GATE = GATE;
 })();

@@ -83,16 +83,13 @@
 </div>
 <footer class="site-foot">
   <div class="foot-in">
-    <span class="foot-brand">도토리 코딩</span><span class="foot-sub">제작 : 김정이 선생님<span id="tLink" hidden> · <a href="teacher.html">선생님</a></span></span>
+    <span class="foot-brand">도토리 코딩</span><span class="foot-sub">제작 : 김정이 선생님</span>
   </div>
 </footer>
 
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="js/assets.js?v=20"></script>
 <script src="js/assets2.js?v=26"></script>
-<script src="js/gate.js?v=25"></script>
+<script src="js/gate.js?v=26"></script>
 <script src="js/home.js?v=25"></script>
 <script>
   let open = null, teacher = false;
@@ -100,7 +97,6 @@
   GATE.watch(o => { open = o; draw(); });
   GATE.onAuth(u => { teacher = !!u; draw(); });
   draw();
-  document.getElementById('tLink').hidden = !GATE.LOCK_ENABLED;
 </script>
 </body>
 </html>
