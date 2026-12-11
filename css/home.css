@@ -231,6 +231,8 @@ body.home .logo .spk.s1 { left: -.34em; top: .02em; }
 body.home .logo .spk.s2 { right: -.3em; bottom: .62em; width: .18em; fill: #fff3cf; }
 
 body.home .mid { padding-top: 2.6vh; }
+/* 12-11 카드 가로로 조금 더 넓게 (판 1300 → 1500) */
+body.home .board { width: min(1500px, calc(100% - 40px)); max-width: 1500px; }
 body.home .board {
   background: rgba(255, 251, 243, .74);
   border: 1px solid rgba(255, 255, 255, .95);
