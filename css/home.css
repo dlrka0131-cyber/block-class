@@ -255,3 +255,6 @@ body.home .logo .gap { width: .3em; }
 body.home .hero h1.logo { font-size: clamp(64px, 11vh, 112px); letter-spacing: 0; }
 body.home .logo .gap { width: .12em; }
 body.home .hero h1.logo { font-family: var(--tf), 'Eohang', sans-serif; }
+
+/* 12-11 푸터: 제작 · © 2026 Lala AI Class */
+body.home .foot-dot { margin: 0 .45em; opacity: .55; }
