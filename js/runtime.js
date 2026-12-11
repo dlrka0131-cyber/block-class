@@ -140,7 +140,9 @@
           break;
         }
         case 'wait_val': {
-          const end = performance.now() + Math.max(0, num(this.inVal(b, 'SEC', o))) * 1000;
+          // 차시가 cloneWaitScale을 정하면 복제본 안의 기다리기만 그만큼 짧게(뱀게임: 1초 → 0.1초)
+          const k = (o.clone && window.LESSON && window.LESSON.cloneWaitScale) || 1;
+          const end = performance.now() + Math.max(0, num(this.inVal(b, 'SEC', o))) * k * 1000;
           while (performance.now() < end) yield;
           break;
         }

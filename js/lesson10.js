@@ -7,7 +7,7 @@
   const EXT = { ...TB, looks: ['set_costume', 'add_effect', 'change_size'] };
 
   function steps(app) {
-    const g = GUIDE(app), { C, obj, blk, num, drop, range, add, lock, card, run, stop, sceneAdd, final, idea, sid, dots } = g;
+    const g = GUIDE(app), { C, obj, blk, num, drop, range, zoomOut, add, lock, card, run, stop, sceneAdd, final, idea, sid, dots } = g;
     const sn = () => obj('snake', 0), ap = () => obj('apple2', 0);
     const F = ['when_run', 'repeat_forever', '/DO', 'look_at'], MV = [...F, 'move_dir'];
     const CL = ['when_clone_start', 'set_costume'], WT = [...CL, 'wait_val'];
@@ -28,6 +28,7 @@
       num(sn, MV, 'N', 2, { why: '천천히 기어가요.' }),
       run(() => '마우스를 무대 위에서 움직여 봐요.', () => app.runtime.elapsed() > 3), stop(),
       card({ bg: 'bg_garden', sprites: [['snake', 50, 50, 7, -20]], badge: '잘했어요!', title: '뱀이 움직여요', text: '이제 지나간 자리에 <b>몸통</b>이 남게 해요!' }),
+      zoomOut(sn, '코드가 길어질 거예요.'),
       blk(sn, [...MV, 'create_clone'], { why: '지나간 자리에 복제본을 남겨요.' }),
       blk(sn, ['when_clone_start'], { why: '복제본은 몸통이 돼요.' }),
       blk(sn, CL),
@@ -43,7 +44,7 @@
       blk(ap, A),
       blk(ap, [...A, '=COND', 'touching']),
       drop(ap, [...A, '=COND', 'touching'], 'WHAT', () => sn() && sn().id, () => sn() ? sn().name : '뱀'),
-      blk(ap, [...A, '/DO', 'change_score']),
+      blk(ap, [...A, '/DO', 'change_score'], { why: '먹으면 점수가 1 올라가요.' }),
       blk(ap, AM, { why: '먹은 사과는 다른 곳으로 옮겨요.' }),
       blk(ap, [...AM, '=X', 'random'], { where: '<b>x</b> 빈칸에 넣어요.' }),
       range(ap, [...AM, '=X', 'random'], -200, 200),
@@ -76,5 +77,5 @@
     ];
   }
 
-  window.LESSON = { id: 'lesson10', title: '뱀게임', toolbox: TB, scenes: true, vars: ['score'], kit: ['bg_garden', 'snake', 'apple2', 'flower_w', 'bg_grave', 'word_over'], steps };
+  window.LESSON = { id: 'lesson10', title: '뱀게임', toolbox: TB, scenes: true, vars: ['score'], cloneWaitScale: 0.1, kit: ['bg_garden', 'snake', 'apple2', 'flower_w', 'bg_grave', 'word_over'], steps };
 })();

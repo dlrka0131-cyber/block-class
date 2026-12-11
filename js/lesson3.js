@@ -28,7 +28,9 @@
       card({ bg: 'bg_wonder', sprites: [['robot', 50, 60, 12]], badge: '먼저 할 일', title: '화살표로 로봇을 움직여요',
         text: '방향키 <b>← → ↑ ↓</b>를 누르면 로봇이 걸어가게 만들어요.', ok: '알겠어요!' })
     ];
-    for (const [k, mv, v, why] of DIRS) {
+    DIRS.forEach(([k, mv, v, why], di) => {
+      if (di === 2) S.push(card({ bg: 'bg_wonder', sprites: [['robot', 50, 60, 12]], badge: '다음에 할 일', title: '위아래로도 걸어가요',
+        text: '이번에는 <b>↑ ↓</b> 키도 똑같이 만들어요.' }));
       const has = () => !!g.P(r(), 'when_key?KEY=' + k);
       const fresh = () => tops(r()).find(b => b.type === 'when_key' && (b.fields.KEY === k || b.fields.KEY === 'space'));
       S.push(
@@ -38,7 +40,7 @@
       );
       if (v !== 10) S.push(num(r, ['when_key?KEY=' + k, mv], 'N', v));
       S.push(blk(r, ['when_key?KEY=' + k, mv, 'set_costume'], { why: '걸을 때 모양이 바뀌어요.' }));
-    }
+    });
     S.push(
       run(() => `방향키 ${C.KEY('left')} ${C.KEY('right')} ${C.KEY('up')} ${C.KEY('down')}로 로봇을 움직여 봐요.`, () => new Set(app.runtime.log.filter(e => e.type === 'key').map(e => e.key)).size >= 3), stop(),
       card({ bg: 'bg_wonder', sprites: [['robot', 36, 60, 11], ['gapple', 64, 62, 9]], badge: '잘했어요!', title: '황금사과가 나타났어요',

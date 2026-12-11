@@ -24,6 +24,8 @@
     // 세 번째부터는 반짝임 없이 스스로
     DIRS.forEach(([k, mv, v], i) => {
       const IF = ['when_run', 'repeat_forever', '/DO', ...Array(i + 1).fill('if_then')], ng = i >= 2;
+      if (i === 2) S.push(card({ bg: 'bg_night', sprites: [['plane', 50, 50, 15]], badge: '다음에 할 일', title: '위아래로도 날아요',
+        text: '이번에는 <b>↑ ↓</b> 키를 <b>스스로</b> 만들어 봐요.' }));
       S.push(
         blk(pl, IF, i ? { where: '만일 <b>아래에</b> 하나 더 붙여요.', why: ng ? '이번에는 <b>스스로</b> 해 봐요.' : '', noGlow: ng } : {}),
         blk(pl, [...IF, '=COND', 'key_pressed'], { noGlow: ng }),
@@ -57,7 +59,7 @@
       range(pk, [...CM, '=Y', 'random'], -130, 130),
       blk(pk, [...CM, 'repeat_forever']),
       blk(pk, CF),
-      num(pk, CF, 'N', -3, { why: '왼쪽으로 조금씩 날아가요.' }),
+      num(pk, CF, 'N', -1, { why: '왼쪽으로 천천히 날아가요.' }),
       run(() => '호박이 날아와요!', () => app.runtime.elapsed() > 4), stop(),
       card({ bg: 'bg_night', sprites: [['plane', 34, 52, 13], ['pumpkin', 58, 50, 9]], badge: '거의 다 왔어요!', title: '호박에 닿으면 게임 오버',
         text: '비행기가 호박에 <b>닿으면</b> 게임 오버 장면이 나오게 해요.' }),
@@ -74,18 +76,18 @@
       blk(cd, ['when_run', 'hide', 'repeat_forever']),
       blk(cd, CA, { why: '사탕이 늘 비행기를 따라다녀요.' }),
       drop(cd, CA, 'WHO', () => pl() && pl().id, () => nameOf(pl(), '비행기')),
-      blk(cd, SH),
+      blk(cd, SH, { why: '스페이스 키를 눌렀는지 살펴봐요.' }),
       blk(cd, [...SH, '=COND', 'key_pressed']),
       blk(cd, [...SH, '/DO', 'create_clone'], { why: '스페이스 키를 누르면 사탕 복제본을 만들어요.' }),
       blk(cd, [...SH, '/DO', 'create_clone', 'wait_secs']),
-      num(cd, [...SH, '/DO', 'create_clone', 'wait_secs'], 'SEC', 0.5),
+      num(cd, [...SH, '/DO', 'create_clone', 'wait_secs'], 'SEC', 0.5, { why: '사탕이 너무 많이 나가지 않게 잠깐 쉬어요.' }),
       card({ bg: 'bg_night', sprites: [['plane', 26, 52, 13], ['candy', 50, 50, 5], ['candy', 70, 50, 5]], badge: '다음에 할 일', title: '복제본 사탕이 날아가요',
         text: '사탕 <b>복제본</b>이 오른쪽으로 쭉 날아가게 해요.' }),
       blk(cd, ['when_clone_start'], { why: '복제본 사탕이 날아가요.' }),
       blk(cd, ['when_clone_start', 'show']),
       blk(cd, ['when_clone_start', 'show', 'repeat_forever']),
       blk(cd, CC),
-      num(cd, CC, 'N', 6, { why: '오른쪽으로 빠르게 날아가요.' }),
+      num(cd, CC, 'N', 2, { why: '오른쪽으로 날아가요.' }),
       blk(pk, CIF2, { where: '만일 <b>아래에</b> 하나 더 붙여요.', why: '사탕에 맞은 호박은 사라져요.' }),
       blk(pk, [...CIF2, '=COND', 'touching']),
       drop(pk, [...CIF2, '=COND', 'touching'], 'WHAT', () => cd() && cd().id, () => nameOf(cd(), '사탕')),
@@ -95,7 +97,8 @@
         text: '이제 <b>내 생각</b>을 더해서 바꿔 볼까요?', ok: '좋아요!' }),
       final('호박전쟁', [
         idea('박쥐도 날아와요', () => `${C.ADD}로 <b>박쥐</b>를 넣고, 호박처럼 날아오게 해 봐요.`),
-        idea('호박 더 빠르게', () => `호박의 <b>-3</b>을 더 작은 수로 바꿔 봐요.`),
+        idea('호박 더 빠르게', () => `호박의 <b>-1</b>을 더 작은 수로 바꿔 봐요.`),
+        idea('사탕 더 빠르게', () => `사탕의 <b>2</b>를 더 큰 수로 바꿔 봐요.`),
         idea('사탕 더 자주', () => `사탕의 <b>0.5</b>초를 바꿔 봐요.`),
         idea('비행기 꾸미기', () => `${g.pill('add_effect')} 블록으로 비행기 색을 바꿔 봐요.`, 'add_effect'),
         idea('내 생각대로', () => `어떤 할로윈 게임을 만들고 싶나요? <b>마음대로</b> 바꿔 봐요!`)

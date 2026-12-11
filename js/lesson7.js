@@ -7,7 +7,7 @@
   const EXT = { ...TB, looks: ['show', 'hide', 'set_costume', 'change_size'] };
 
   function steps(app) {
-    const g = GUIDE(app), { C, obj, blk, num, drop, range, add, lock, card, run, stop, final, idea, dots } = g;
+    const g = GUIDE(app), { C, obj, blk, num, drop, range, zoomOut, add, lock, card, run, stop, final, idea, dots } = g;
     const p = () => obj('penguin', 0), f = () => obj('fish2', 0);
     const IF = ['when_run', 'repeat_forever', '/DO', 'if_then'], IF2 = [...IF, 'if_then'];
     const R = ['when_run', 'hide', 'repeat_forever', '/DO', 'wait_secs'];
@@ -23,11 +23,12 @@
       blk(p, [...IF, '=COND', 'key_pressed']),
       drop(p, [...IF, '=COND', 'key_pressed'], 'KEY', 'right', '오른쪽 화살표'),
       blk(p, [...IF, '/DO', 'change_x']),
+      num(p, [...IF, '/DO', 'change_x'], 'N', 5, { why: '옆으로 천천히 걸어요.' }),
       blk(p, IF2, { where: '만일 <b>아래에</b> 하나 더 붙여요.' }),
       blk(p, [...IF2, '=COND', 'key_pressed']),
       drop(p, [...IF2, '=COND', 'key_pressed'], 'KEY', 'left', '왼쪽 화살표'),
       blk(p, [...IF2, '/DO', 'change_x']),
-      num(p, [...IF2, '/DO', 'change_x'], 'N', -10),
+      num(p, [...IF2, '/DO', 'change_x'], 'N', -5),
       run(() => `${C.KEY('left')} ${C.KEY('right')} 키로 움직여 봐요.`, () => keyLog('left') && keyLog('right')), stop(),
       card({ bg: 'bg_ice', sprites: [['penguin', 50, 64, 12]], badge: '잘했어요!', title: '펭귄이 움직여요', text: '이제 하늘에서 <b>물고기</b>가 계속 내려오게 해요!' }),
       blk(f, ['when_run'], { why: '물고기가 하늘에서 계속 내려오게 해요.' }),
@@ -36,30 +37,31 @@
       blk(f, R),
       blk(f, [...R, 'create_clone'], { why: '1초마다 물고기 복제본을 만들어요.' }),
       card({ bg: 'bg_ice', sprites: [['fish2', 26, 20, 9, 20], ['fish2', 56, 36, 9, 20], ['fish2', 78, 16, 9, 20]], badge: '다음에 할 일', title: '복제본 물고기가 떨어져요', text: '물고기 <b>복제본</b>이 하늘 아무 곳에서 나와 아래로 떨어지게 해요.' }),
+      zoomOut(f, '코드가 길어질 거예요.'),
       blk(f, ['when_clone_start'], { why: '복제본 물고기가 떨어지게 해요.' }),
       blk(f, ['when_clone_start', 'show']),
       blk(f, M),
       blk(f, [...M, '=X', 'random'], { where: '<b>x</b> 빈칸에 넣어요.' }),
       range(f, [...M, '=X', 'random'], -220, 220),
       num(f, M, 'Y', 130, { what: '<b>y</b>', why: '하늘 위에서 나와요.' }),
-      blk(f, U),
+      blk(f, U, { why: '바닥에 닿을 때까지 계속 되풀이해요.' }),
       blk(f, [...U, '=COND', 'touching']),
       drop(f, [...U, '=COND', 'touching'], 'WHAT', 'wall_down', '아래쪽 벽'),
       blk(f, UY),
-      num(f, UY, 'N', -3),
+      num(f, UY, 'N', -1, { why: '천천히 떨어져요.' }),
       blk(f, [...U, 'delete_clone'], { where: '반복하기 <b>아래에</b> 붙여요.', why: '바닥에 닿은 물고기는 지워요.' }),
       run(() => '물고기가 내려와요!', () => app.runtime.elapsed() > 4), stop(),
       card({ bg: 'bg_ice', sprites: [['fish2', 30, 24, 9, 20], ['fish2', 66, 40, 9, 20], ['penguin', 50, 68, 11]], badge: '잘했어요!', title: '물고기가 내려와요', text: '이제 펭귄이 물고기를 <b>먹으면</b> 점수가 올라가게 해요!' }),
       blk(f, UIF, { why: '펭귄이 물고기를 먹게 해요.' }),
       blk(f, [...UIF, '=COND', 'touching']),
       drop(f, [...UIF, '=COND', 'touching'], 'WHAT', () => p() && p().id, () => p() ? p().name : '펭귄'),
-      blk(f, [...UIF, '/DO', 'change_score']),
-      blk(f, [...UIF, '/DO', 'change_score', 'delete_clone']),
+      blk(f, [...UIF, '/DO', 'change_score'], { why: '먹으면 점수가 1 올라가요.' }),
+      blk(f, [...UIF, '/DO', 'change_score', 'delete_clone'], { why: '먹은 물고기는 사라져요.' }),
       run(() => `물고기를 받아요! ${dots(Math.min(5, app.vars.score), 5)}`, () => app.vars.score >= 5), stop(),
       card({ bg: 'bg_ice', sprites: [['penguin_2', 50, 64, 12], ['fish2', 50, 30, 9, 20]], badge: '펭귄게임 완성!', title: '물고기를 냠냠 먹었어요', text: '이제 <b>내 생각</b>을 더해서 바꿔 볼까요?', ok: '좋아요!' }),
       final('펭귄게임', [
         idea('빈 캔 피하기', () => `${C.ADD}로 <b>빈 캔</b>을 넣고 물고기처럼 만든 다음, 점수를 <b>-1</b>로 바꿔 봐요.`),
-        idea('더 빨리 떨어지기', () => `<b>-3</b>을 <b>-6</b>으로 바꿔 봐요.`),
+        idea('더 빨리 떨어지기', () => `물고기의 <b>-1</b>을 더 작은 수로 바꿔 봐요.`),
         idea('더 자주 나오기', () => `물고기의 <b>1</b>초를 <b>0.5</b>초로 바꿔 봐요.`),
         idea('냠냠 펭귄', () => `물고기를 먹으면 펭귄 ${g.pill('set_costume')} 블록으로 표정이 바뀌게 해 봐요.`, 'set_costume'),
         idea('내 생각대로', () => `어떤 펭귄게임을 만들고 싶나요? <b>마음대로</b> 바꿔 봐요!`)
