@@ -4,11 +4,26 @@
   // 지금 보이는 모양(코스튬)의 그림 id
   const art = o => { const a = ASSETS[o.asset]; return a.costumes ? a.costumes[(o.costume || 0) % a.costumes.length] : o.asset; };
   window.artOf = art;
+  // 클릭 코드가 붙은 그림인가
+  const hasClick = o => !!o && ASSETS[o.asset] && ASSETS[o.asset].kind !== 'bg' && !o.clone &&
+    ((o.script && o.script.blocks && o.script.blocks.blocks) || []).some(b => b.type === 'when_object_click');
+  // 틀렸을 때 짧은 삑 소리
+  let actx = null;
+  function beep() {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+      const t = actx.currentTime, os = actx.createOscillator(), g = actx.createGain();
+      os.type = 'square'; os.frequency.value = 220;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
+      os.connect(g); g.connect(actx.destination); os.start(t); os.stop(t + 0.27);
+    } catch (e) { }
+  }
 
   class Stage {
     constructor(canvas, app) {
       this.c = canvas; this.ctx = canvas.getContext('2d'); this.app = app;
-      this.drag = null; this.dirty = true; this.mouse = null;
+      this.drag = null; this.dirty = true; this.mouse = null; this.marks = [];
       new ResizeObserver(() => this.fit()).observe(canvas);
       canvas.addEventListener('pointerdown', e => this.down(e));
       window.addEventListener('pointermove', e => this.move(e));
@@ -90,11 +105,39 @@
       const c = this.toCanvas(o), a = o.rotation * Math.PI / 180;
       return pts.map(p => ({ ...p, x: c.x + p.lx * Math.cos(a) - p.ly * Math.sin(a), y: c.y + p.lx * Math.sin(a) + p.ly * Math.cos(a) }));
     }
+    // 숨은그림찾기(LESSON.hunt) 마지막 단계에서 실행 중일 때만 켠다
+    huntOn() {
+      const a = this.app, st = a.steps && a.steps[a.step];
+      return !!(window.LESSON && LESSON.hunt && a.running && st && st.final);
+    }
+    // 찾은 그림 수 / 코드 있는 그림 수
+    huntCount() {
+      const pics = this.view().filter(hasClick), ids = new Set(pics.map(o => o.id));
+      const found = new Set(this.app.runtime.log.filter(e => e.type === 'click' && ids.has(e.id)).map(e => e.id));
+      return { found: found.size, total: pics.length };
+    }
+    drawX(m, now) {
+      const x = this.ctx, age = (now - m.t) / 600, r = 13;
+      x.save(); x.translate(m.x, m.y); x.globalAlpha = age < 0.7 ? 1 : Math.max(0, (1 - age) / 0.3);
+      const sc = age < 0.12 ? 0.6 + age / 0.12 * 0.4 : 1; x.scale(sc, sc);
+      x.lineCap = 'round';
+      x.strokeStyle = '#fff'; x.lineWidth = 9;
+      x.beginPath(); x.moveTo(-r, -r); x.lineTo(r, r); x.moveTo(r, -r); x.lineTo(-r, r); x.stroke();
+      x.strokeStyle = '#e8343f'; x.lineWidth = 5.5;
+      x.beginPath(); x.moveTo(-r, -r); x.lineTo(r, r); x.moveTo(r, -r); x.lineTo(-r, r); x.stroke();
+      x.restore();
+    }
     selected() { const o = this.app.find(this.app.selectedId); return o && o.visible && o.scene === this.app.scene && !this.app.running && !document.fullscreenElement ? o : null; }
 
     down(e) {
       const p = this.fromEvent(e);
-      if (this.app.running) { const o = this.hit(p, { run: true }); if (o) this.app.runtime.clicked(o); return; }
+      if (this.app.running) {
+        const o = this.hit(p, { run: true });
+        if (o) this.app.runtime.clicked(o);
+        // 숨은그림찾기 마지막 단계: 코드 있는 그림이 아닌 곳을 누르면 X + 삑
+        if (this.huntOn() && !(o && hasClick(o))) { this.marks.push({ x: p.x, y: p.y, t: performance.now() }); beep(); this.dirty = true; }
+        return;
+      }
       const s = this.selected();
       if (s && !s.locked) {
         const tol = 10 / this.k;
@@ -170,6 +213,14 @@
       const vars = (window.LESSON && LESSON.vars) || [];
       if (vars.includes('score')) this.badge(6, '점수', String(this.app.vars.score), '#e05ad8');
       if (vars.includes('timer')) this.badge(0, '초시계', this.app.running ? this.app.runtime.timerVal().toFixed(1) : '0.0', '#ffaa1e', true);
+      if (this.huntOn()) {
+        const { found, total } = this.huntCount();
+        this.badge(6, '찾은 그림', `${found} / ${total}`, found >= total && total ? '#2fbe55' : '#ff5c86');
+        const now = performance.now();
+        this.marks = this.marks.filter(m => now - m.t < 600);
+        for (const m of this.marks) this.drawX(m, now);
+        if (this.marks.length) this.dirty = true;
+      } else this.marks = [];
       const s = this.selected();
       if (s) {
         const { w, h } = this.dims(s), c = this.toCanvas(s), lw = 1.5 / this.k;

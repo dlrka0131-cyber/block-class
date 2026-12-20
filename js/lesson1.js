@@ -181,6 +181,7 @@
   window.LESSON = {
     id: 'lesson1', title: '숨은그림찾기',
     toolbox: BASE,
+    hunt: true, // 마지막 단계 실행 중: 찾은 그림 수 + 틀리면 X·삑 (stage.js)
     steps, analyze
   };
 })();
