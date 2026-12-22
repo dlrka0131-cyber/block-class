@@ -8,10 +8,10 @@
 <link rel="stylesheet" href="css/home.css?v=47">
 <style>
   .start{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#e9dcc2;overflow:hidden;transition:opacity .35s ease,visibility .35s}
-  .start::before{content:"";position:absolute;inset:-60px;background:url(img/start_bg.webp) center/cover;filter:blur(28px) brightness(.97)}
-  .start .stage{position:relative;width:min(100%,calc(100vh*16/9));aspect-ratio:16/9;background:url(img/start_bg.webp) center/100% 100%;box-shadow:0 0 60px rgba(90,60,30,.18)}
+  .start::before{content:"";position:absolute;inset:-60px;background:url(img/start_bg_wide.webp) center/cover;filter:blur(28px) brightness(.97)}
+  .start .stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(max(100vw,calc(100vh*7/3)),137vw);aspect-ratio:7/3;background:url(img/start_bg_wide.webp) center/100% 100%}
   .start .go{position:absolute;left:var(--x);top:var(--y);width:calc(var(--w)*1%);height:calc(var(--h)*1%);border-radius:17% / 50%;
-    background:url(img/start_bg.webp) no-repeat;background-size:calc(10000%/var(--w)) calc(10000%/var(--h));
+    background:url(img/start_bg_wide.webp) no-repeat;background-size:calc(10000%/var(--w)) calc(10000%/var(--h));
     background-position:calc(var(--px)*1%) calc(var(--py)*1%);transition:transform .18s ease,box-shadow .18s ease;cursor:pointer}
   .start .go:hover,.start .go:focus-visible{outline:none;transform:translateY(-3%) scale(1.04);box-shadow:0 0 0 3px #ff9a3c,0 0 18px 4px rgba(255,154,60,.38),0 14px 24px rgba(120,80,40,.18)}
   .start .go:active{transform:translateY(1%) scale(.98)}
@@ -23,7 +23,7 @@
 <div class="start" id="start">
   <div class="stage">
     <h1 class="sr">도토리 코딩</h1>
-    <a class="go" href="#list" id="go" aria-label="시작하기" style="--x:56.15%;--y:56.67%;--w:26.77;--h:16.3;--px:76.68;--py:67.71"></a>
+    <a class="go" href="#list" id="go" aria-label="시작하기" style="--x:54.46%;--y:56.98%;--w:20.71;--h:16.25;--px:68.69;--py:68.03"></a>
   </div>
 </div>
 <script>
