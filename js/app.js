@@ -244,6 +244,7 @@
   document.addEventListener('fullscreenchange', () => {
     const layer = document.fullscreenElement || document.body;
     layer.appendChild($('#toast'));
+    if ($('#stepCard')) layer.appendChild($('#stepCard')); // 크게 보기 중에도 팝업이 보이게
     app.stage.fit();
   });
 
@@ -378,6 +379,8 @@
       el.querySelector('.sc-ok').onclick = () => go(app.step + 1);
     }
     if (!s) { el.hidden = true; cardFor = null; return; }
+    const layer = document.fullscreenElement || document.body;
+    if (el.parentElement !== layer) layer.appendChild(el);
     if (cardFor === app.step && !el.hidden) return;
     cardFor = app.step;
     const c = s.card;

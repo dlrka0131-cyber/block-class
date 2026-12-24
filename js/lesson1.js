@@ -61,7 +61,8 @@
     // 그림 이름 앞에 작은 그림을 붙인다
     const who = (i, a, b) => { const o = sp(i); if (!o) return '그림' + a; return `<img class="msg-thumb" src="${ASSETS[o.asset].url}" alt=""><b>${o.name}</b>${josa(o.name, a, b)}`; };
 
-    const CARD = c => ({ card: c, manual: true, msg: () => `안내를 읽고 <b>${c.ok || '알겠어요!'}</b>를 눌러요.`, glow: () => [] });
+    // 실행 중에는 팝업이 안 뜨므로 먼저 정지하기를 알려 준다
+    const CARD = c => ({ card: c, manual: true, msg: () => app.running ? `${STOP}를 눌러요.` : `안내를 읽고 <b>${c.ok || '알겠어요!'}</b>를 눌러요.`, glow: () => app.running ? ['stop'] : [] });
     const S = [
       CARD({ bg: 'bg_candy', sprites: [['cookie', 30, 62, 9], ['lollipop', 70, 58, 8]], badge: '오늘 할 일', title: '숨은그림찾기를 만들어요!', text: '배경 속에 그림을 <b>숨기고</b>, 찾으면 커지면서 사라지게 해요.', ok: '시작!' }),
       { // 배경 고르기
